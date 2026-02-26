@@ -3,7 +3,13 @@
   "sap.app": {
     "id": "ui5apptest01",
     "type": "application",
-    "i18n": "i18n/i18n.properties",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [
+        "en"
+      ],
+      "fallbackLocale": "en"
+    },
     "applicationVersion": {
       "version": "0.0.1"
     },
@@ -31,7 +37,7 @@
             "annotation"
           ],
           "localUri": "localService/mainService/metadata.xml",
-          "odataVersion": "4.01"
+          "odataVersion": "4.0"
         }
       }
     },
@@ -52,12 +58,12 @@
   "sap.ui": {
     "technology": "UI5",
     "icons": {
-      "icon": "",
-      "favIcon": "",
-      "phone": "",
-      "phone@2": "",
-      "tablet": "",
-      "tablet@2": ""
+      "icon": "images/icon.svg",
+      "favIcon": "images/favicon.ico",
+      "phone": "images/icon-phone.svg",
+      "phone@2": "images/icon-phone@2.svg",
+      "tablet": "images/icon-tablet.svg",
+      "tablet@2": "images/icon-tablet@2.svg"
     },
     "deviceTypes": {
       "desktop": true,
@@ -72,6 +78,7 @@
       "libs": {
         "sap.m": {},
         "sap.ui.core": {},
+        "sap.ushell": {},
         "sap.fe.templates": {}
       }
     },
@@ -139,7 +146,8 @@
                     "type": "ResponsiveTable"
                   }
                 }
-              }
+              },
+              "initialLoad": "Enabled"
             }
           }
         },
@@ -159,7 +167,20 @@
   },
   "sap.fiori": {
     "registrationIds": [],
-    "archeType": "transactional"
+    "archeType": "transactional",
+    "flp": {
+      "tiles": {
+        "ui5testapp01-display": {
+          "tileType": "sap.ushell.ui.tile.StaticAppLauncher",
+          "properties": {
+            "title": "{{ui5testapp01-display.flpTitle}}",
+            "subtitle": "{{appDescription}}",
+            "icon": "sap-icon://laptop",
+            "targetURL": "#ui5testapp01-display"
+          }
+        }
+      }
+    }
   },
   "sap.fe": {
     "app": {

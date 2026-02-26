@@ -30,7 +30,7 @@ modules:
           ServiceInstanceName: ui5apptest01-xsuaa-service
           ServiceKeyName: ui5apptest01-uaa-key
           sap.cloud.service: ui5apptest01
-        existing_destinations_policy: update
+        existing_destinations_policy: ignore
   build-parameters:
     no-source: true
 - name: ui5apptest01-app-content
